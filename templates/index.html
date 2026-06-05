@@ -1,0 +1,563 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>medical_diagnosis_1200rows_training</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--    <h2>medical_diagnosis_1200rows_training</h2>-->
+<!--    <br><br>-->
+<!--    <form action="" method="POST">-->
+<!--          <label for="">enter your Age:</label>-->
+<!--          <br>-->
+<!--          <input type="number" name="inp1">-->
+<!--          <br><br>-->
+<!--          <label for="">enter your Cholesterol:</label>-->
+<!--          <br>-->
+<!--          <input type="number" name="inp2">-->
+<!--          <br><br>-->
+<!--          <label for="">enter your Weight_kg:</label>-->
+<!--          <br>-->
+<!--          <input type="number" name="inp3">-->
+<!--          <br><br>-->
+<!--          <label for="">enter your BloodSugar:</label>-->
+<!--          <br>-->
+<!--          <input type="number" name="inp4">-->
+<!--          <br><br>-->
+<!--          <label for="">enter your ExerciseHours_Week:</label>-->
+<!--          <br>-->
+<!--          <input type="number" name="inp5">-->
+<!--          <br><br>-->
+<!--          <label for="">enter your Smoking:</label>-->
+<!--          <select name="inp6">-->
+<!--                <option value="2">no choice</option>-->
+<!--                <option value="1">yes</option>-->
+<!--                <option value="0">no</option>-->
+<!--          </select>-->
+<!--          <br><br>-->
+<!--          <label for="">enter your Alcohol:</label>-->
+<!--          <select name="inp7">-->
+<!--                <option value="3">no choice</option>-->
+<!--                <option value="2">occasional</option>-->
+<!--                <option value="1">regular</option>-->
+<!--                <option value="0">no</option>-->
+<!--          </select>-->
+<!--          <br><br>-->
+<!--          <label for="">enter your StressLevel:</label>-->
+<!--          <select name="inp8">-->
+<!--                <option value="3">no choice</option>-->
+<!--                <option value="2">medium</option>-->
+<!--                <option value="1">high</option>-->
+<!--                <option value="0">low</option>-->
+<!--          </select>-->
+<!--          <br><br>-->
+<!--          <input type="submit">-->
+<!--          <br>-->
+<!--    </form>-->
+
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Medical Diagnosis</title>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:40px 15px;
+            overflow-x:hidden;
+            background:linear-gradient(135deg,#07121f,#0f172a,#0f766e,#1d4ed8);
+            position:relative;
+        }
+
+        /* Animated Background */
+
+        .bg1,
+        .bg2,
+        .bg3{
+            position:absolute;
+            border-radius:50%;
+            filter:blur(90px);
+            opacity:0.5;
+            animation:float 10s infinite alternate ease-in-out;
+        }
+
+        .bg1{
+            width:300px;
+            height:300px;
+            background:#06b6d4;
+            top:-60px;
+            left:-60px;
+        }
+
+        .bg2{
+            width:250px;
+            height:250px;
+            background:#8b5cf6;
+            bottom:-40px;
+            right:-40px;
+        }
+
+        .bg3{
+            width:200px;
+            height:200px;
+            background:#14b8a6;
+            top:40%;
+            left:60%;
+        }
+
+        @keyframes float{
+            from{
+                transform:translateY(0px);
+            }
+            to{
+                transform:translateY(30px);
+            }
+        }
+
+        /* Main Layout */
+
+        .main{
+            width:100%;
+            max-width:1200px;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px;
+            z-index:10;
+        }
+
+        /* LEFT PANEL */
+
+        .left-panel{
+            background:rgba(255,255,255,0.12);
+            border:1px solid rgba(255,255,255,0.15);
+            backdrop-filter:blur(20px);
+            border-radius:30px;
+            padding:45px;
+            color:white;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            position:relative;
+            overflow:hidden;
+            animation:slideLeft 1s ease;
+        }
+
+        .left-panel::before{
+            content:'';
+            position:absolute;
+            width:220px;
+            height:220px;
+            background:rgba(255,255,255,0.08);
+            border-radius:50%;
+            top:-70px;
+            right:-70px;
+        }
+
+        @keyframes slideLeft{
+            from{
+                opacity:0;
+                transform:translateX(-40px);
+            }
+            to{
+                opacity:1;
+                transform:translateX(0);
+            }
+        }
+
+        .logo{
+            font-size:65px;
+            margin-bottom:20px;
+            animation:bounce 2s infinite;
+        }
+
+        @keyframes bounce{
+            0%,100%{
+                transform:translateY(0);
+            }
+            50%{
+                transform:translateY(-10px);
+            }
+        }
+
+        .left-panel h1{
+            font-size:42px;
+            margin-bottom:18px;
+            line-height:1.2;
+        }
+
+        .left-panel p{
+            color:#dbeafe;
+            line-height:1.8;
+            margin-bottom:28px;
+        }
+
+        .feature{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            margin-bottom:18px;
+            padding:15px;
+            border-radius:16px;
+            background:rgba(255,255,255,0.08);
+            transition:0.4s;
+        }
+
+        .feature:hover{
+            transform:translateX(8px);
+            background:rgba(255,255,255,0.15);
+        }
+
+        .feature span{
+            font-size:24px;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel{
+            background:rgba(255,255,255,0.12);
+            border:1px solid rgba(255,255,255,0.15);
+            backdrop-filter:blur(20px);
+            border-radius:30px;
+            padding:40px;
+            box-shadow:0 8px 32px rgba(0,0,0,0.35);
+            animation:slideRight 1s ease;
+        }
+
+        @keyframes slideRight{
+            from{
+                opacity:0;
+                transform:translateX(40px);
+            }
+            to{
+                opacity:1;
+                transform:translateX(0);
+            }
+        }
+
+        .form-title{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .form-title h2{
+            color:white;
+            font-size:32px;
+            margin-bottom:8px;
+        }
+
+        .form-title p{
+            color:#dbeafe;
+            font-size:14px;
+        }
+
+        /* FORM SECTION */
+
+        .form-section{
+            background:rgba(255,255,255,0.07);
+            border:1px solid rgba(255,255,255,0.08);
+            padding:22px;
+            border-radius:20px;
+            margin-bottom:22px;
+            transition:0.4s;
+            position:relative;
+            overflow:hidden;
+        }
+
+        .form-section::before{
+            content:'';
+            position:absolute;
+            width:120px;
+            height:120px;
+            background:rgba(255,255,255,0.05);
+            border-radius:50%;
+            top:-40px;
+            right:-40px;
+        }
+
+        .form-section:hover{
+            transform:translateY(-5px);
+            background:rgba(255,255,255,0.11);
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .form-section h3{
+            color:white;
+            margin-bottom:20px;
+            font-size:20px;
+            font-weight:600;
+            border-left:4px solid #38bdf8;
+            padding-left:12px;
+        }
+
+        .input-box{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            color:white;
+            margin-bottom:8px;
+            font-size:14px;
+            font-weight:500;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:15px;
+            border:none;
+            outline:none;
+            border-radius:15px;
+            background:rgba(255,255,255,0.15);
+            color:white;
+            font-size:15px;
+            transition:0.4s;
+        }
+
+        select option{
+            color:black;
+        }
+
+        input::placeholder{
+            color:#d1d5db;
+        }
+
+        input:focus,
+        select:focus{
+            transform:scale(1.02);
+            border:1px solid #38bdf8;
+            box-shadow:0 0 18px rgba(56,189,248,0.45);
+            background:rgba(255,255,255,0.22);
+        }
+
+        /* BUTTON */
+
+        .btn{
+            width:100%;
+            padding:16px;
+            border:none;
+            border-radius:16px;
+            background:linear-gradient(135deg,#06b6d4,#3b82f6,#8b5cf6);
+            color:white;
+            font-size:18px;
+            font-weight:700;
+            cursor:pointer;
+            transition:0.4s;
+            margin-top:10px;
+        }
+
+        .btn:hover{
+            transform:translateY(-4px) scale(1.02);
+            box-shadow:0 12px 30px rgba(59,130,246,0.4);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:950px){
+
+            .main{
+                grid-template-columns:1fr;
+            }
+
+            .left-panel{
+                text-align:center;
+            }
+
+            .feature{
+                justify-content:center;
+            }
+
+        }
+
+        @media(max-width:500px){
+
+            .left-panel,
+            .right-panel{
+                padding:25px 18px;
+                border-radius:22px;
+            }
+
+            .left-panel h1{
+                font-size:30px;
+            }
+
+            .form-title h2{
+                font-size:24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="bg1"></div>
+    <div class="bg2"></div>
+    <div class="bg3"></div>
+
+    <div class="main">
+
+        <!-- LEFT SIDE -->
+
+        <div class="left-panel">
+
+            <div class="logo">🩺</div>
+
+            <h1>AI Medical Diagnosis ❤️</h1>
+
+            <p>
+                Smart Machine Learning based health prediction system.
+                Enter your medical details and get instant AI powered diagnosis prediction.
+            </p>
+
+            <div class="feature">
+                <span>🤖</span>
+                <h4>AI Powered Prediction</h4>
+            </div>
+
+            <div class="feature">
+                <span>⚡</span>
+                <h4>Fast & Accurate Result</h4>
+            </div>
+
+            <div class="feature">
+                <span>🔒</span>
+                <h4>Secure Health Data</h4>
+            </div>
+
+            <div class="feature">
+                <span>📊</span>
+                <h4>Smart Medical Analysis</h4>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="right-panel">
+
+            <div class="form-title">
+                <h2>🧬 Health Form</h2>
+                <p>Fill all details carefully</p>
+            </div>
+
+            <form action="" method="POST">
+
+                <!-- PART 1 -->
+
+                <div class="form-section">
+
+                    <h3>👤 Personal Information</h3>
+
+                    <div class="input-box">
+                        <label>Enter your Age</label>
+                        <input type="number" name="inp1" placeholder="Enter age">
+                    </div>
+
+                    <div class="input-box">
+                        <label>Enter your Weight (kg)</label>
+                        <input type="number" name="inp3" placeholder="Enter weight">
+                    </div>
+
+                </div>
+
+                <!-- PART 2 -->
+
+                <div class="form-section">
+
+                    <h3>🩸 Health Details</h3>
+
+                    <div class="input-box">
+                        <label>Enter your Cholesterol</label>
+                        <input type="number" name="inp2" placeholder="Enter cholesterol">
+                    </div>
+
+                    <div class="input-box">
+                        <label>Enter your Blood Sugar</label>
+                        <input type="number" name="inp4" placeholder="Enter blood sugar">
+                    </div>
+
+                </div>
+
+                <!-- PART 3 -->
+
+                <div class="form-section">
+
+                    <h3>🏃 Lifestyle Information</h3>
+
+                    <div class="input-box">
+                        <label>Exercise Hours / Week</label>
+                        <input type="number" name="inp5" placeholder="Exercise hours">
+                    </div>
+
+                    <div class="input-box">
+                        <label>Smoking</label>
+                        <select name="inp6">
+                            <option value="2">No Choice</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- PART 4 -->
+
+                <div class="form-section">
+
+                    <h3>🍺 Mental & Habits</h3>
+
+                    <div class="input-box">
+                        <label>Alcohol</label>
+                        <select name="inp7">
+                            <option value="3">No Choice</option>
+                            <option value="2">Occasional</option>
+                            <option value="1">Regular</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Stress Level</label>
+                        <select name="inp8">
+                            <option value="3">No Choice</option>
+                            <option value="2">Medium</option>
+                            <option value="1">High</option>
+                            <option value="0">Low</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <input type="submit" value="🔍 Predict Now" class="btn">
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
